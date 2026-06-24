@@ -197,19 +197,19 @@ None.
 ## Screenshots
 
 ### Dashboard
-![Dashboard](Screenshot 2026-06-24 164154.png)
+![Dashboard](Dashboard.png)
 
-### Student Search
-![Student Search](Screenshot 2026-06-24 164210.png)
+### Students Table
+![Students Table](Students-table.png)
 
-### Assignments
-![Assignments](Screenshot 2026-06-24 164227.png)
+### Assignment Management
+![Assignment](Assignment.png)
 
-### Announcements
-![Announcements](Screenshot 2026-06-24 164303.png)
+### Mobile View 1
+![Mobile View 1](Mobileview1.png)
 
-### Mobile Sidebar
-![Mobile Sidebar](Screenshot 2026-06-24 164317.png)
+### Mobile View 2
+![Mobile View 2](Mobileview2.png)
 ## Known Limitations
 
 - Announcement pin state is not persisted after page refresh (localStorage not wired to pin toggle).
