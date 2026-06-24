@@ -193,7 +193,23 @@ None.
 | Refresh/persistence | Theme preference persists after page refresh |
 
 ---
+## Screenshots
+## Screenshots
 
+### Dashboard
+![Dashboard](Screenshot 2026-06-24 164154.png)
+
+### Student Search
+![Student Search](Screenshot 2026-06-24 164210.png)
+
+### Assignments
+![Assignments](Screenshot 2026-06-24 164227.png)
+
+### Announcements
+![Announcements](Screenshot 2026-06-24 164303.png)
+
+### Mobile Sidebar
+![Mobile Sidebar](Screenshot 2026-06-24 164317.png)
 ## Known Limitations
 
 - Announcement pin state is not persisted after page refresh (localStorage not wired to pin toggle).
