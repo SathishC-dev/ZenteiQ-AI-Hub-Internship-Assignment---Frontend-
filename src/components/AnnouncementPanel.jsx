@@ -1,8 +1,22 @@
+import { useState } from 'react'
 import { Pin } from 'lucide-react'
 import { formatDate } from '../utils/format'
 
 function AnnouncementPanel({ announcements, expanded = false }) {
+
+  const [pinnedItems, setPinnedItems] = useState(
+    announcements.filter(item => item.pinned).map(item => item.id)
+  )
+
   const visibleAnnouncements = expanded ? announcements : announcements.slice(0, 2)
+
+  function handlePin(id) {
+    setPinnedItems(prev =>
+      prev.includes(id)
+        ? prev.filter(item => item !== id)
+        : [...prev, id]
+    )
+  }
 
   return (
     <section className="panel announcement-panel">
@@ -22,7 +36,18 @@ function AnnouncementPanel({ announcements, expanded = false }) {
               <p>{announcement.body}</p>
               <small>{formatDate(announcement.date)}</small>
             </div>
-            {announcement.pinned && <span className="pin-badge">Pinned</span>}
+
+            <button
+              className="pin-button"
+              onClick={() => handlePin(announcement.id)}
+            >
+              <Pin size={16} />
+            </button>
+
+            {pinnedItems.includes(announcement.id) && (
+              <span className="pin-badge">Pinned</span>
+            )}
+
           </article>
         ))}
       </div>

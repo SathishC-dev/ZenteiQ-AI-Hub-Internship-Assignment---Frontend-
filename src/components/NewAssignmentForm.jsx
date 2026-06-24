@@ -13,47 +13,80 @@ function NewAssignmentForm({ onCreate }) {
   const [error, setError] = useState('')
 
   function updateField(field, value) {
-    setForm({ field: value })
+    setForm({
+      ...form,
+      [field]: value
+    })
   }
 
   function handleSubmit(event) {
     event.preventDefault()
-    if (!form.title && !form.course && !form.dueDate) {
+
+    if (!form.title || !form.course || !form.dueDate) {
       setError('Please fill every required field.')
       return
     }
+
     onCreate(form)
+    setForm(initialForm)
     setError('Assignment created successfully')
   }
 
   return (
     <form className="assignment-form" onSubmit={handleSubmit}>
       {error && <p className="form-message">{error}</p>}
+
       <label>
         Title
-        <input value={form.title} onChange={(event) => updateField('title', event.target.value)} placeholder="Sprint retrospective" />
+        <input
+          value={form.title}
+          onChange={(event) => updateField('title', event.target.value)}
+          placeholder="Sprint retrospective"
+        />
       </label>
+
       <label>
         Course
-        <input value={form.course} onChange={(event) => updateField('course', event.target.value)} placeholder="Project Lab" />
+        <input
+          value={form.course}
+          onChange={(event) => updateField('course', event.target.value)}
+          placeholder="Project Lab"
+        />
       </label>
+
       <label>
         Due date
-        <input type="date" value={form.dueDate} onChange={(event) => updateField('dueDate', event.target.value)} />
+        <input
+          type="date"
+          value={form.dueDate}
+          onChange={(event) => updateField('dueDate', event.target.value)}
+        />
       </label>
+
       <label>
         Priority
-        <select value={form.priority} onChange={(event) => updateField('priority', event.target.value)}>
+        <select
+          value={form.priority}
+          onChange={(event) => updateField('priority', event.target.value)}
+        >
           <option>High</option>
           <option>Medium</option>
           <option>Low</option>
         </select>
       </label>
+
       <label>
         Owner
-        <input value={form.owner} onChange={(event) => updateField('owner', event.target.value)} placeholder="Student name" />
+        <input
+          value={form.owner}
+          onChange={(event) => updateField('owner', event.target.value)}
+          placeholder="Student name"
+        />
       </label>
-      <button className="primary-button" type="submit">Create assignment</button>
+
+      <button className="primary-button" type="submit">
+        Create assignment
+      </button>
     </form>
   )
 }
